@@ -3,7 +3,7 @@ import { COMPANY } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: COMPANY.legalName,
+    name: COMPANY.name,
     short_name: COMPANY.name,
     description: "Standard Gearboxes, Customized Gearboxes, and Gears & Components.",
     start_url: "/",

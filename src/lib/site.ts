@@ -24,8 +24,8 @@ export function absoluteUrl(path = "/"): string {
 }
 
 export const COMPANY = {
+  // Legal-name suffix (Private Limited / (P) Ltd) intentionally omitted until the client confirms it.
   name: "Gishnu Gears",
-  legalName: "Gishnu Gears Private Limited",
   tagline: "Engineering Motion with Precision",
   foundingYear: "1995",
   logo: "/gishnu-gears-logo.png",
@@ -51,6 +51,17 @@ export const COMPANY = {
   certifications: ["ISO 9001:2015"],
   standards: ["DIN", "AGMA"],
   locations: ["Coimbatore", "Erode"],
+  /** Parent company (confirmed by the client). Name and address as shown on the site's map card. */
+  parentOrganization: {
+    name: "MM Gears (P) Ltd",
+    address: {
+      streetAddress: "Avinashi Road, Cexus Nagar, Neelambur",
+      addressLocality: "Coimbatore",
+      addressRegion: "Tamil Nadu",
+      postalCode: "641062",
+      addressCountry: "IN",
+    },
+  },
 } as const;
 
 /** Default Open Graph / Twitter share image (1200×630). */

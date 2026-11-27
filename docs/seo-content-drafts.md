@@ -1,10 +1,11 @@
-# SEO / AEO / GEO content: drafts for approval
+# SEO / AEO / GEO content: decisions and drafts
 
 All copy below uses only facts already shown on the website.
 
-- **Part 1 (titles and descriptions)** is wired into the code (`src/data/seo.ts`). It only reaches search engines once `NEXT_PUBLIC_ALLOW_INDEXING=true`; until then every page is `noindex`. Edit that file, or tell me changes, before launch.
-- **Parts 2–4** are visible text. They are **not on the site**, because adding them changes what visitors see. Each needs explicit approval, plus a decision on where it goes.
-- **Part 5** lists the questions that need answers from the client.
+**Status (27-11-2026):**
+- **Part 1 (titles and descriptions): APPROVED** and live in `src/data/seo.ts`. They reach search engines once `NEXT_PUBLIC_ALLOW_INDEXING=true`.
+- **Parts 2–4 (summaries, FAQ, About paragraph): NOT approved for the site.** They are kept here as drafts only, with no visible text changes. The same facts are used only in the JSON-LD structured data and `/llms.txt`.
+- **Part 5** lists what is still waiting for the client.
 
 ---
 
@@ -32,15 +33,15 @@ Each title is followed by " | Gishnu Gears", for 51–60 characters in total. De
 | `…/custom/mso-series` | Gearbox Maintenance, Service & Overhaul | MSO Series: maintenance, service and overhaul of gearboxes and transmission units, including retrofits and component overhaul, by Gishnu Gears, Coimbatore. |
 | `…/components/c-series` | C Series Aluminium & Casting Machined Parts | C Series exclusive aluminium and casting machined components, including transfer housings, precision machined by Gishnu Gears in Coimbatore, Tamil Nadu. |
 | `…/components/o-series` | O Series Spare Gears for Domestic Market | O Series spare gears for domestic applications with high availability, manufactured by Gishnu Gears, an ISO 9001:2015 certified gear maker in Coimbatore. |
-| `…/components/o1-series` | O1 Series Export-Quality Spare Gears | O1 Series export-quality spare gears for the international market, made to DIN and AGMA standards by ISO 9001:2015 certified Gishnu Gears, Coimbatore. |
+| `…/components/o1-series` | O1 Series Export-Quality Spare Gears | O1 Series premium export-quality spare gears for the international market, manufactured by ISO 9001:2015 certified Gishnu Gears in Coimbatore, Tamil Nadu. |
 | `…/components/j-series` | J Series Job-Order Gear Sets & Worm Shafts | J Series job-order gear components: spur, helical and spiral bevel gear spare sets and precision-ground worm shafts, built to your custom specifications. |
 | `…/components/r-series` | R Series Railway, Defence & Aerospace Gears | R Series high-precision gears, components and gear units for railway, defence and aerospace applications, engineered by Gishnu Gears in Coimbatore. |
 
-> **To check:** "Coimbatore" is in most titles because the footer and About section name it as the location. The O1 description says "made to DIN and AGMA standards". The site says this about its gearboxes in general (Infrastructure page), so please confirm it also applies to O1 spare gears.
+> The O1 description no longer says "made to DIN and AGMA standards". The site only states this for gearboxes in general, not for O1 spare gears.
 
 ---
 
-## 2. Answer-first summaries: NOT PUBLISHED
+## 2. Answer-first summaries: NOT APPROVED (draft only)
 
 Each summary is 2–3 sentences that answer "What is it and what is it used for?". If approved, each would go directly under the page's heading.
 
@@ -69,7 +70,7 @@ Each summary is 2–3 sentences that answer "What is it and what is it used for?
 
 ---
 
-## 3. FAQ: NOT PUBLISHED
+## 3. FAQ: NOT APPROVED (draft only, so no FAQPage schema)
 
 If approved, this would be a visible FAQ section. FAQPage schema would be added at the same time; Google only accepts FAQ schema when the questions are visible on the page.
 
@@ -111,11 +112,11 @@ If approved, this would be a visible FAQ section. FAQPage schema would be added 
 
 ---
 
-## 4. About / entity summary: NOT PUBLISHED
+## 4. About / entity summary: NOT APPROVED (draft only)
 
 The existing About paragraph doesn't say *where* the company is, and "since 1995" only appears in the gold sub-heading. For AI and search systems, one paragraph that states who, what, where and since when is the strongest signal. Draft:
 
-> Gishnu Gears Private Limited is an ISO 9001:2015 certified industrial gearbox manufacturer based in Coimbatore, Tamil Nadu, India. Since 1995, it has designed and manufactured standard gearboxes, customized high-torque gearboxes, and precision gears and components from 1,00,000 sq ft of manufacturing plants in Coimbatore and Erode. It serves industrial, aquaculture and commercial manufacturing customers in 20+ countries, including the USA, Europe and Southeast Asia.
+> Gishnu Gears is an ISO 9001:2015 certified industrial gearbox manufacturer based in Coimbatore, Tamil Nadu, India. Since 1995, it has designed and manufactured standard gearboxes, customized high-torque gearboxes, and precision gears and components from 1,00,000 sq ft of manufacturing plants in Coimbatore and Erode. It serves industrial, aquaculture and commercial manufacturing customers in 20+ countries, including the USA, Europe and Southeast Asia.
 
 Options:
 - **(a)** Replace the current About paragraph with this one. The paragraph is about the same length, so the layout stays the same.
@@ -130,10 +131,11 @@ Options:
 | 1 | **Production units: two or three?** The Infrastructure page text says "three production units" but its stats panel says "2 Manufacturing Units". | `/infrastructure` |
 | 2 | **"Le Meridian" or "Le Meridien"?** The footer says "Near Hotel Le Meridian"; the map card says "Near Hotel Le Meridien". The hotel brand is spelled *Le Méridien*. | Footer, map card |
 | 3 | **Address order.** The footer says "S.F.NO.796, Door No.3/217K, Avinashi road…"; the map card says "Door No.3, S.F.NO.796, Avinashi Rd…". The door number also differs: "3/217K" vs "3". Schema and llms.txt currently use the footer version. | Footer, map card, JSON-LD |
-| 4 | **MM Gears (P) Ltd.** Shown as a second map location; its relationship to Gishnu Gears (sister company? second unit?) isn't stated anywhere. It is left out of the schema until confirmed. | Contact map |
+| 4 | ~~MM Gears (P) Ltd relationship~~ **Resolved:** MM Gears (P) Ltd is the parent company. It is added as `parentOrganization` in the JSON-LD and mentioned in `/llms.txt`, with no visible change. | Contact map |
 | 5 | **Privacy Policy / Terms of Use** links go to `#`. The new consent line under each form makes a real privacy policy more important. | Footer |
 | 6 | **B06 and B08 use the same photo** (the files are byte-identical). | Custom → B0 Series |
 | 7 | **"INDUSTRIAL PLANETARY GEARBOX"** appears only as text inside the About collage image (`gearbox-cad.webp`). If the client makes planetary gearboxes, this should be stated in real text and added to the catalogue. | Homepage About |
-| 8 | **Phone, email and WhatsApp are not clickable.** The footer phone and email are plain text and there is no WhatsApp link, so the GA4 click events (already wired) have nothing to fire on yet. Making them `tel:` / `mailto:` / `wa.me` links looks the same but shows a pointer cursor on hover. Approve? | Footer |
-| 9 | **AI crawlers.** Production robots.txt explicitly allows GPTBot, ClaudeBot, PerplexityBot and Google-Extended. Please confirm with the client. | `/robots.txt` |
+| 8 | ~~Clickable phone/email~~ **Done:** the footer phone is now a `tel:` link and the email a `mailto:` link, with the same appearance (only the pointer cursor changes). **Still open:** no WhatsApp link yet. | Footer |
+| 9 | ~~AI crawlers~~ **Confirmed:** keep GPTBot, ClaudeBot, PerplexityBot and Google-Extended allowed. | `/robots.txt` |
 | 10 | Material grades, lead times, MOQ, warranty: see FAQ. | — |
+| 11 | **Legal name.** Is it "Gishnu Gears Private Limited" (as the footer, copyright line and About paragraph show) or "Gishnu Gears (P) Ltd" (as the map card shows)? Until confirmed, the structured data, `/llms.txt` and web manifest use just "Gishnu Gears". The visible text is unchanged. | Footer, About, map card |

@@ -21,12 +21,11 @@ export function organizationSchema(): Json {
     "@type": ["Organization", "LocalBusiness"],
     "@id": ORG_ID,
     name: COMPANY.name,
-    legalName: COMPANY.legalName,
     url: absoluteUrl("/"),
     logo: { "@type": "ImageObject", url: absoluteUrl(COMPANY.logo), width: 1600, height: 441 },
     image: absoluteUrl(COMPANY.logo),
     description:
-      "Gishnu Gears Private Limited is an ISO 9001:2015 certified manufacturer of standard industrial gearboxes, customized high-torque gear drives, and precision gears & components, based in Coimbatore, India.",
+      "Gishnu Gears is an ISO 9001:2015 certified manufacturer of standard industrial gearboxes, customized high-torque gear drives, and precision gears & components, based in Coimbatore, India.",
     foundingDate: COMPANY.foundingYear,
     telephone: COMPANY.telephone,
     email: COMPANY.email,
@@ -46,6 +45,11 @@ export function organizationSchema(): Json {
       email: COMPANY.email,
       areaServed: "Worldwide",
       availableLanguage: ["en"],
+    },
+    parentOrganization: {
+      "@type": "Organization",
+      name: COMPANY.parentOrganization.name,
+      address: { "@type": "PostalAddress", ...COMPANY.parentOrganization.address },
     },
     sameAs: COMPANY.sameAs,
   };

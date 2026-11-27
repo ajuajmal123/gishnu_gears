@@ -113,7 +113,7 @@ export const seriesSeo: Record<string, PageSeo> = {
   "o1-series": {
     title: "O1 Series Export-Quality Spare Gears",
     description:
-      "O1 Series export-quality spare gears for the international market, made to DIN and AGMA standards by ISO 9001:2015 certified Gishnu Gears, Coimbatore.",
+      "O1 Series premium export-quality spare gears for the international market, manufactured by ISO 9001:2015 certified Gishnu Gears in Coimbatore, Tamil Nadu.",
   },
   "j-series": {
     title: "J Series Job-Order Gear Sets & Worm Shafts",

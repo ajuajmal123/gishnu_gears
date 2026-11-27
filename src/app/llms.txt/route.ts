@@ -12,12 +12,13 @@ export const dynamic = "force-static";
 export function GET() {
   const a = COMPANY.address;
   const lines: string[] = [
-    `# ${COMPANY.legalName}`,
+    `# ${COMPANY.name}`,
     "",
-    `> ${COMPANY.legalName} (Gishnu Gears) is an ISO 9001:2015 certified manufacturer of standard industrial gearboxes, customized high-torque gear drives, and precision gears & components, based in Coimbatore, Tamil Nadu, India, delivering precision gearbox solutions since ${COMPANY.foundingYear}.`,
+    `> ${COMPANY.name} is an ISO 9001:2015 certified manufacturer of standard industrial gearboxes, customized high-torque gear drives, and precision gears & components, based in Coimbatore, Tamil Nadu, India, delivering precision gearbox solutions since ${COMPANY.foundingYear}.`,
     "",
     "## Key facts",
     "",
+    `- Parent company: ${COMPANY.parentOrganization.name} (Coimbatore)`,
     `- Founded: ${COMPANY.foundingYear} (30+ years of industry experience)`,
     "- Certification: ISO 9001:2015 Quality Management System; gearboxes built to DIN and AGMA standards",
     "- Facilities: 1,00,000 sq ft of manufacturing plants in Coimbatore and Erode, Tamil Nadu, with 40+ CNC and precision machines",
@@ -40,7 +41,8 @@ export function GET() {
     "",
     "## Contact",
     "",
-    `- Company: ${COMPANY.legalName}`,
+    `- Company: ${COMPANY.name}`,
+    `- Parent company: ${COMPANY.parentOrganization.name}, ${COMPANY.parentOrganization.address.streetAddress}, ${COMPANY.parentOrganization.address.addressLocality} ${COMPANY.parentOrganization.address.postalCode}, ${COMPANY.parentOrganization.address.addressRegion}, India`,
     `- Address: ${a.streetAddress}, ${a.addressLocality} ${a.postalCode}, ${a.addressRegion}, India`,
     `- Phone: ${COMPANY.telephone}`,
     `- Email: ${COMPANY.email}`,
