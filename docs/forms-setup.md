@@ -32,7 +32,7 @@ No coding is needed. Allow about 15 minutes.
 | Property | Value | Required? |
 |---|---|---|
 | `ENQUIRY_SECRET` | A long random password you make up, e.g. `gg-7Hq2-Xm9p-41Lz-Rt8c`. You will enter the **same** value on the website in Step 5. | **Required** |
-| `ALERT_EMAILS` | Only needed to **change or add** recipients. Alerts already go to **marketing@gishnugears.in** by default. To add people, list everyone, separated by commas: `marketing@gishnugears.in, sales@gishnugears.in` | Optional |
+| `ALERT_EMAILS` | Who receives the email alerts: `marketing@gishnugears.in`. For several people, separate addresses with commas: `marketing@gishnugears.in, sales@gishnugears.in` | **Required** for email alerts (without it, rows are still saved but no emails are sent) |
 | `SHEET_NAME` | The name of the tab to write to, e.g. `Enquiries`. Leave it out to use the first tab. | Optional |
 
 4. Click **Save script properties**.
@@ -48,7 +48,7 @@ No coding is needed. Allow about 15 minutes.
    - Click **Allow**.
 5. When it finishes:
    - The Sheet has a bold header row: *Timestamp (IST), Reference, Form, Name, Email, Phone, Company, Category, Model, Message, Page URL, Email Alert Status*.
-   - **marketing@gishnugears.in** (or your `ALERT_EMAILS` addresses) receives a test email, "Gishnu Gears Website – enquiry alerts are set up".
+   - The `ALERT_EMAILS` addresses (e.g. marketing@gishnugears.in) receive a test email, "Gishnu Gears Website – enquiry alerts are set up". If the log says `ALERT_EMAILS is not set`, add it (Step 2) and run `testSetup` again.
 
 ## Step 4: Publish the script as a web app
 
@@ -108,8 +108,8 @@ Changing a Script Property (e.g. adding another alert email) takes effect immedi
 ## Good to know
 
 - **Email limit:** a normal Gmail account can send about **100 emails a day** through Apps Script (Google Workspace accounts get more). If the limit is reached, enquiries are **still saved** to the Sheet, and the *Email Alert Status* column shows `Failed: …`.
-- **Who gets the alerts:** marketing@gishnugears.in, unless the `ALERT_EMAILS` Script Property is set (it replaces the default, so include marketing@ in it if they should still receive alerts).
-- **Email alert status:** each row's last column shows `Sent` or `Failed: <reason>`.
+- **Who gets the alerts:** the addresses in the `ALERT_EMAILS` Script Property. Changes take effect immediately; no redeploy is needed.
+- **Email alert status:** each row's last column shows `Sent`, `Failed: <reason>`, or `Skipped: ALERT_EMAILS not set`.
 - **Replying:** alert emails come from "Gishnu Gears Website", with the reply address set to the customer's email.
 - **Timestamps** are Indian Standard Time, in the format `dd-MM-yyyy HH:mm:ss`.
 - **Reference:** each enquiry gets a reference such as `GG-RFQ-482913`. Product-enquiry visitors see the same reference on screen.

@@ -6,7 +6,7 @@
  *
  * Script Properties (Project Settings → Script Properties):
  *   ENQUIRY_SECRET  (required) same value as ENQUIRY_SHEET_SECRET on the website
- *   ALERT_EMAILS    (optional) comma-separated; defaults to marketing@gishnugears.in
+ *   ALERT_EMAILS    (required for email alerts) comma-separated, e.g. marketing@gishnugears.in
  *   SHEET_NAME      (optional) tab to write to; defaults to the first sheet
  *
  * Deploy: Deploy → New deployment → Web app, Execute as: Me, Who has access: Anyone.
@@ -42,9 +42,6 @@ const MULTILINE_FIELDS = ["message"];
 
 const TIMEZONE = "Asia/Kolkata";
 const SENDER_NAME = "Gishnu Gears Website";
-
-/** Enquiry alerts go here unless the ALERT_EMAILS Script Property is set (which replaces it). */
-const DEFAULT_ALERT_EMAILS = "marketing@gishnugears.in";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -117,7 +114,7 @@ function handleEnquiry_(raw) {
   // 4) Email alert: never blocks saving; the outcome is written to the row.
   let status;
   try {
-    status = sendAlert_(d, timestamp) ? "Sent" : "Skipped: no alert email address";
+    status = sendAlert_(d, timestamp) ? "Sent" : "Skipped: ALERT_EMAILS not set";
   } catch (err) {
     status = "Failed: " + errorMessage_(err);
   }
@@ -154,9 +151,9 @@ function getSheet_() {
   return sheet;
 }
 
-/** Alert recipients: ALERT_EMAILS Script Property if set, otherwise DEFAULT_ALERT_EMAILS. */
+/** Alert recipients from the ALERT_EMAILS Script Property (comma-separated). Empty string if not set. */
 function alertRecipients_() {
-  const value = PropertiesService.getScriptProperties().getProperty("ALERT_EMAILS") || DEFAULT_ALERT_EMAILS;
+  const value = PropertiesService.getScriptProperties().getProperty("ALERT_EMAILS") || "";
   return value.split(",").map((s) => s.trim()).filter(Boolean).join(",");
 }
 
@@ -252,7 +249,8 @@ function testSetup() {
 
   const to = alertRecipients_();
   if (!to) {
-    console.warn("No alert email address: rows will be saved but no email alerts will be sent.");
+    console.warn("Script Property ALERT_EMAILS is not set: rows will be saved but NO email alerts will be sent. " +
+      "Add ALERT_EMAILS (e.g. marketing@gishnugears.in) in Project Settings → Script Properties, then run testSetup again.");
     return;
   }
   MailApp.sendEmail({
