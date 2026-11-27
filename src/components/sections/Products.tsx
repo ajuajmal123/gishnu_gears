@@ -1,9 +1,14 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import { imageSize } from "@/lib/images";
 import { Settings, Cpu, Layers, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+
+/** Category cards are real links (same look and click behaviour as the former router.push). */
+const MotionLink = motion.create(Link);
 
 interface Category {
   id: string;
@@ -15,15 +20,13 @@ interface Category {
 }
 
 export default function Products() {
-  const router = useRouter();
-
   const categories: Category[] = [
     {
       id: "standard",
       title: "Standard Gearboxes",
       icon: <Settings className="w-5 h-5" />,
       description: "Heavy-duty helical, bevel, and worm transmission gear units engineered for continuous industrial manufacturing.",
-      image: "/products/G Series/G Series GU 162 to 337 - 3.jpeg",
+      image: "/products/g-series/gu-162-337.jpg",
       badge: "Heavy Industrial",
     },
     {
@@ -31,7 +34,7 @@ export default function Products() {
       title: "Customized Gearboxes",
       icon: <Cpu className="w-5 h-5" />,
       description: "Bespoke high-torque multi-stage drives tailored to exact customer gear ratios, power outputs, and mounting dimensions.",
-      image: "/products/M Series/M Series Bevel Helical Gearbox.png",
+      image: "/products/m-series/bevel-helical-gearbox.webp",
       badge: "Engineered to Order",
     },
     {
@@ -39,7 +42,7 @@ export default function Products() {
       title: "Gears and Components",
       icon: <Layers className="w-5 h-5" />,
       description: "Precision-machined aluminium & casting transfer housings, spur, helical, bevel gears, and custom job-order components.",
-      image: "/products/O Series/O series.png",
+      image: "/products/o-series/spare-gears-domestic.webp",
       badge: "Micron Precision",
     },
   ];
@@ -64,22 +67,24 @@ export default function Products() {
         {/* 3-Category Clickable Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {categories.map((cat, idx) => (
-            <motion.div
+            <MotionLink
               key={cat.id}
+              href={`/products/${cat.id}`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               whileHover={{ y: -6 }}
-              onClick={() => router.push(`/products?category=${cat.id}`)}
               className="glass-card rounded-2xl p-5 cursor-pointer border border-slate-200 bg-white text-left flex flex-col justify-between hover:border-brand-gold/60 shadow-sm hover:shadow-xl transition-all duration-300 group h-[380px]"
             >
               {/* Category Image Header */}
               <div className="w-full h-52 flex items-center justify-center relative rounded-xl border border-slate-100 bg-slate-50 mb-4 overflow-hidden shadow-inner p-4">
                 {cat.image ? (
-                  <img
+                  <Image
                     src={cat.image}
+                    {...imageSize(cat.image)}
                     alt={cat.title}
+                    sizes="(min-width: 1536px) 480px, (min-width: 768px) 33vw, 100vw"
                     className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
@@ -113,7 +118,7 @@ export default function Products() {
                   <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
-            </motion.div>
+            </MotionLink>
           ))}
         </div>
 

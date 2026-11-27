@@ -4,6 +4,7 @@ import React from "react";
 import Logo from "../ui/Logo";
 import { MapPin, Phone, Mail, Clock, ShieldCheck, ChevronRight } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import { crawlableHref } from "./Navbar";
 
 interface FooterProps {
   onBackToPortal?: () => void;
@@ -16,10 +17,10 @@ export default function Footer({ onBackToPortal, activePortal, onEnterGearboxes 
   const router = useRouter();
 
   const productLinks = [
-    { name: "Standard Gearboxes", href: "/products?category=standard" },
-    { name: "Customized Gearboxes", href: "/products?category=custom" },
-    { name: "Gears and Components", href: "/products?category=components" },
-    { name: "Maintenance & Overhaul Services", href: "/products?category=custom" },
+    { name: "Standard Gearboxes", href: "/products/standard" },
+    { name: "Customized Gearboxes", href: "/products/custom" },
+    { name: "Gears and Components", href: "/products/components" },
+    { name: "Maintenance & Overhaul Services", href: "/products/custom" },
     { name: "Submit Technical RFQ", href: "#contact" },
   ];
 
@@ -37,7 +38,7 @@ export default function Footer({ onBackToPortal, activePortal, onEnterGearboxes 
       return;
     }
 
-    if (pathname === "/products") {
+    if (pathname.startsWith("/products")) {
       router.push("/" + href);
     } else if (activePortal === "portal") {
       if (href === "#products") {
@@ -138,7 +139,7 @@ export default function Footer({ onBackToPortal, activePortal, onEnterGearboxes 
               {productLinks.map((link) => (
                 <li key={link.name}>
                   <a
-                    href={link.href}
+                    href={crawlableHref(link.href)}
                     onClick={(e) => handleLinkClick(e, link.href)}
                     className="text-brand-navy/70 hover:text-brand-gold text-xs sm:text-sm transition-colors duration-200 font-sans flex items-center gap-1.5 font-medium group"
                   >
@@ -159,7 +160,7 @@ export default function Footer({ onBackToPortal, activePortal, onEnterGearboxes 
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <a
-                    href={link.href}
+                    href={crawlableHref(link.href)}
                     onClick={(e) => handleLinkClick(e, link.href)}
                     className="text-brand-navy/70 hover:text-brand-gold text-xs sm:text-sm transition-colors duration-200 font-sans block w-fit font-medium"
                   >

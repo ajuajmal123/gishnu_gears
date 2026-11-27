@@ -76,7 +76,7 @@ export default function InfrastructurePage() {
       {/* Hero */}
       <header className="relative overflow-hidden bg-brand-navy min-h-80 min-[761px]:min-h-102.25">
         <Image
-          src="/infrastructure/ai-generated-IMAGE.avif"
+          src="/infrastructure/infrastructure-hero.avif"
           alt=""
           fill
           preload

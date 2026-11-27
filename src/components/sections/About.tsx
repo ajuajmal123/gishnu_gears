@@ -3,7 +3,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Target, Eye, CheckCircle2, Award, Globe, Building2, ShieldCheck } from "lucide-react";
-import Card from "../ui/Card";
+import Image from "next/image";
+import { imageSize } from "@/lib/images";
 
 interface MetricTile {
   metric: string;
@@ -80,9 +81,11 @@ export default function About() {
               whileHover={{ scale: 1.02, zIndex: 30 }}
               className="absolute left-4 top-4 z-20 w-[60%] aspect-square rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-md p-2 cursor-pointer"
             >
-              <img
-                src="/gearbox_cad.png"
+              <Image
+                src="/gearbox-cad.webp"
+                {...imageSize("/gearbox-cad.webp")}
                 alt="CAD Gearbox simulation"
+                sizes="(min-width: 1024px) 400px, 60vw"
                 className="w-full h-full object-contain"
               />
               <div className="absolute bottom-2 left-3 right-3 py-0.5 px-1.5 rounded bg-black/75 text-[7px] font-mono text-white text-left uppercase tracking-wider">
@@ -98,9 +101,11 @@ export default function About() {
               whileHover={{ scale: 1.02, zIndex: 30 }}
               className="absolute right-4 top-10 z-10 w-[45%] aspect-square rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-lg cursor-pointer p-2 flex items-center justify-center"
             >
-              <img
-                src="/products/G Series/G Series GU 162 to 337 - 3.jpeg"
+              <Image
+                src="/products/g-series/gu-162-337.jpg"
+                {...imageSize("/products/g-series/gu-162-337.jpg")}
                 alt="Standard Gearbox"
+                sizes="(min-width: 1024px) 400px, 60vw"
                 className="w-full h-full object-contain"
               />
               <div className="absolute bottom-2 left-3 right-3 py-0.5 px-1.5 rounded bg-black/75 text-[7px] font-mono text-white text-left uppercase tracking-wider">
@@ -116,9 +121,11 @@ export default function About() {
               whileHover={{ scale: 1.02, zIndex: 30 }}
               className="absolute right-12 bottom-4 z-20 w-[40%] aspect-square rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-md cursor-pointer p-2 flex items-center justify-center"
             >
-              <img
-                src="/products/M Series/M Series Bevel Helical Gearbox.png"
+              <Image
+                src="/products/m-series/bevel-helical-gearbox.webp"
+                {...imageSize("/products/m-series/bevel-helical-gearbox.webp")}
                 alt="Custom Gearbox"
+                sizes="(min-width: 1024px) 400px, 60vw"
                 className="w-full h-full object-contain"
               />
               <div className="absolute bottom-2 left-3 right-3 py-0.5 px-1.5 rounded bg-black/75 text-[7px] font-mono text-white text-left uppercase tracking-wider">
@@ -158,9 +165,9 @@ export default function About() {
                 </div>
 
                 <div className="relative z-10">
-                  <h5 className="text-sm font-sora font-extrabold text-brand-navy group-hover:text-brand-gold transition-colors">
+                  <h4 className="text-sm font-sora font-extrabold text-brand-navy group-hover:text-brand-gold transition-colors">
                     {tile.title}
-                  </h5>
+                  </h4>
                   <p className="text-brand-navy/60 text-xs font-sans mt-1 leading-snug font-medium">
                     {tile.description}
                   </p>

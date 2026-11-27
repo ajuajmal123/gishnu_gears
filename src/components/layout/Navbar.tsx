@@ -7,6 +7,9 @@ import { usePathname, useRouter } from "next/navigation";
 import Logo from "../ui/Logo";
 import Button from "../ui/Button";
 
+/** Section anchors live on the homepage; give crawlers (and "open in new tab") the absolute target. Clicks are still handled in-page. */
+export const crawlableHref = (href: string) => (href.startsWith("#") ? "/" + href : href);
+
 interface NavbarProps {
   onBackToPortal: () => void;
 }
@@ -45,10 +48,11 @@ export default function Navbar({ onBackToPortal }: NavbarProps) {
       return;
     }
 
-    if (pathname === "/infrastructure" || pathname === "/products") {
-      if (href === "#products" && pathname !== "/products") {
-        router.push("/products");
-      } else if (href === "#products" && pathname === "/products") {
+    const onProducts = pathname.startsWith("/products");
+    if (pathname === "/infrastructure" || onProducts) {
+      if (href === "#products" && !onProducts) {
+        router.push("/products/standard");
+      } else if (href === "#products" && onProducts) {
         router.push("/?portal=true");
       } else {
         router.push("/?portal=false" + href);
@@ -90,7 +94,7 @@ export default function Navbar({ onBackToPortal }: NavbarProps) {
           {navItems.map((item) => (
             <a
               key={item.name}
-              href={item.href}
+              href={crawlableHref(item.href)}
               onClick={(e) => handleScrollTo(e, item.href)}
               aria-current={pathname === item.href ? "page" : undefined}
               className={`text-xs font-semibold hover:text-brand-gold tracking-widest transition-colors duration-200 uppercase ${pathname === item.href
@@ -129,7 +133,7 @@ export default function Navbar({ onBackToPortal }: NavbarProps) {
               {navItems.map((item) => (
                 <a
                   key={item.name}
-                  href={item.href}
+                  href={crawlableHref(item.href)}
                   onClick={(e) => handleScrollTo(e, item.href)}
                   aria-current={pathname === item.href ? "page" : undefined}
                   className={`text-sm font-bold hover:text-brand-gold uppercase tracking-wider pl-2 py-1 transition-colors duration-150 ${pathname === item.href ? "text-brand-gold" : "text-brand-navy/80"

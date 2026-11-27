@@ -1,0 +1,47 @@
+/** Intrinsic pixel size of every image in /public that is rendered with next/image. */
+export const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
+  "/gishnu-gears-logo.png": { width: 1600, height: 441 },
+  "/gearbox-cad.webp": { width: 1024, height: 1024 },
+  "/infrastructure/infrastructure-hero.avif": { width: 1901, height: 543 },
+  "/products/a-series/a1-gearbox.webp": { width: 1600, height: 1067 },
+  "/products/a-series/a3-gearbox.webp": { width: 1600, height: 1067 },
+  "/products/a-series/gbh-200-gearbox.webp": { width: 1600, height: 1067 },
+  "/products/a-series/a4-105-rpm.jpg": { width: 1200, height: 896 },
+  "/products/b1-series/gb1-gearbox.jpg": { width: 1194, height: 1600 },
+  "/products/b0-series/b01.webp": { width: 1342, height: 2000 },
+  "/products/b0-series/b02.jpg": { width: 1200, height: 896 },
+  "/products/b0-series/b03a-b03m.webp": { width: 2000, height: 1124 },
+  "/products/b0-series/b04a-b04m.webp": { width: 2000, height: 1124 },
+  "/products/b0-series/b05.webp": { width: 2000, height: 1342 },
+  "/products/b0-series/b06.webp": { width: 2000, height: 1493 },
+  "/products/b0-series/b07.webp": { width: 2000, height: 1124 },
+  "/products/b0-series/b08.webp": { width: 2000, height: 1493 },
+  "/products/c-series/transfer-housing.webp": { width: 1600, height: 1067 },
+  "/products/g-series/gu-162-337.jpg": { width: 1600, height: 1094 },
+  "/products/g-series/gv-400-900.jpg": { width: 1600, height: 1094 },
+  "/products/g-series/gu-400-1000.jpg": { width: 1600, height: 1194 },
+  "/products/gal-series/gal-40-90-blue-powder-coated.webp": { width: 2000, height: 1334 },
+  "/products/h-series/gh-20-80-rear.webp": { width: 1920, height: 1313 },
+  "/products/j-series/helical-gear-spare-set.webp": { width: 1342, height: 2000 },
+  "/products/j-series/spiral-bevel-spare-set.webp": { width: 2000, height: 1493 },
+  "/products/j-series/spur-gear-spare-set.webp": { width: 1807, height: 2000 },
+  "/products/j-series/worm-shaft.webp": { width: 2000, height: 1493 },
+  "/products/l-series/slew-drive.jpg": { width: 1600, height: 1600 },
+  "/products/m-series/bevel-helical-gearbox.webp": { width: 680, height: 400 },
+  "/products/m-series/bevel-helical-gearbox-outlined.webp": { width: 2000, height: 1383 },
+  "/products/mso-series/maintenance-service-overhaul.jpg": { width: 1194, height: 1600 },
+  "/products/o-series/spare-gears-domestic.webp": { width: 1920, height: 1313 },
+  "/products/o-series/spare-gears-international.webp": { width: 1920, height: 1313 },
+  "/products/r-series/aerospace-gearbox.webp": { width: 2000, height: 1493 },
+  "/products/r-series/defence-gearbox.webp": { width: 2000, height: 1824 },
+  "/products/r-series/railway-gearbox.webp": { width: 2000, height: 1342 },
+  "/products/t-series/t-series-gearbox-motor.jpg": { width: 1600, height: 1600 },
+  "/products/z-series/project-gearbox-1.jpg": { width: 1600, height: 1128 },
+  "/products/z-series/project-gearbox-2.jpg": { width: 1600, height: 1118 },
+  "/products/z-series/project-gearbox-3.jpg": { width: 1600, height: 1407 },
+};
+
+/** Width/height props for next/image. Falls back to a 4:3 box if an image is missing from the table. */
+export function imageSize(src: string): { width: number; height: number } {
+  return IMAGE_SIZES[src] ?? { width: 1200, height: 900 };
+}

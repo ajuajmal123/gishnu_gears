@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useIsPreview } from "@/components/home/PreviewMode";
 
 interface LocationData {
   id: string;
@@ -59,6 +60,8 @@ export default function MapPlaceholder({ className = "h-100" }: { className?: st
   // Static until clicked: keeps our name tag aligned with Google's pin and stops the map hijacking page scroll.
   const [interactive, setInteractive] = useState(false);
   const [mapKey, setMapKey] = useState(0);
+  // Hidden server-rendered homepage copy: no iframe (browsers load iframes even when display:none).
+  const isPreview = useIsPreview();
 
   const selectLocation = (loc: LocationData) => {
     setActiveLoc(loc);
@@ -73,6 +76,7 @@ export default function MapPlaceholder({ className = "h-100" }: { className?: st
   return (
     <div className={`relative glass-card w-full rounded-xl overflow-hidden flex flex-col bg-slate-100 border border-slate-200 shadow-sm ${className}`}>
       {/* Google Map (pin sits at the iframe centre = (visible height - HIDDEN_TOP) / 2) */}
+      {!isPreview && (
       <iframe
         key={`${activeLoc.id}-${mapKey}`}
         src={embedUrl(activeLoc)}
@@ -83,6 +87,7 @@ export default function MapPlaceholder({ className = "h-100" }: { className?: st
         referrerPolicy="no-referrer-when-downgrade"
         allowFullScreen
       />
+      )}
 
       {!interactive && (
         <>
