@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import Logo from "../ui/Logo";
-import Button from "../ui/Button";
 
 /** Section anchors live on the homepage; give crawlers (and "open in new tab") the absolute target. Clicks are still handled in-page. */
 export const crawlableHref = (href: string) => (href.startsWith("#") ? "/" + href : href);

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Button from "../ui/Button";
 import Card from "../ui/Card";
 import MapPlaceholder from "../ui/MapPlaceholder";
-import { Mail, Phone, MapPin, MessageSquare, Send, Check } from "lucide-react";
+import { Send, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { submitEnquiry, ENQUIRY_ERROR_MESSAGE, CONSENT_TEXT } from "@/lib/enquiry";
 import { trackEvent } from "@/lib/analytics";

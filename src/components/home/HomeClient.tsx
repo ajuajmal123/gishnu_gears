@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Settings, Cpu, Layers, X, ArrowRight, Construction } from "lucide-react";
+import { Settings, Cpu, Layers } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -26,7 +26,6 @@ function UrlConfigurator({ setActivePortal }: { setActivePortal: (val: "portal" 
   return null;
 }
 import Logo from "@/components/ui/Logo";
-import Button from "@/components/ui/Button";
 
 // Main Site Components
 import Navbar from "@/components/layout/Navbar";
@@ -42,14 +41,8 @@ const MotionLink = motion.create(Link);
 
 export default function HomeClient() {
   const [activePortal, setActivePortal] = useState<"portal" | "gearboxes">("portal");
-  const [showUnderConstruction, setShowUnderConstruction] = useState(false);
 
   const router = useRouter();
-
-  const handleEnterGearboxes = () => {
-    setActivePortal("gearboxes");
-    window.scrollTo({ top: 0 });
-  };
 
   const handleBackToPortal = () => {
     setActivePortal("portal");
@@ -207,55 +200,6 @@ export default function HomeClient() {
               </div>
             </div>
 
-            {/* Under Construction Modal */}
-            <AnimatePresence>
-              {showUnderConstruction && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="fixed inset-0 z-50 bg-brand-navy/40 flex items-center justify-center p-6 backdrop-blur-sm"
-                >
-                  <motion.div
-                    initial={{ scale: 0.95, y: 15 }}
-                    animate={{ scale: 1, y: 0 }}
-                    exit={{ scale: 0.95, y: 15 }}
-                    transition={{ type: "spring", stiffness: 220, damping: 20 }}
-                    className="glass-card relative max-w-lg w-full rounded-xl p-8 sm:p-10 border border-slate-200 text-center flex flex-col items-center bg-white shadow-lg"
-                  >
-                    {/* Close Button */}
-                    <button
-                      onClick={() => setShowUnderConstruction(false)}
-                      className="absolute top-4 right-4 p-2 rounded-lg bg-bg-light hover:bg-brand-gold/10 hover:text-brand-gold border border-slate-100 hover:border-brand-gold/20 text-brand-navy/50 transition-all duration-200 cursor-pointer shadow-sm"
-                      aria-label="Close Modal"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-
-                    {/* Industrial Symbol */}
-                    <div className="w-16 h-16 rounded-full bg-brand-gold/10 border-2 border-brand-gold flex items-center justify-center text-brand-gold mb-6">
-                      <Construction className="w-7 h-7" />
-                    </div>
-
-                    <span className="text-[10px] font-mono text-brand-gold tracking-widest uppercase mb-2 font-bold">
-                      Section Under Construction
-                    </span>
-
-                    <h4 className="text-xl sm:text-2xl font-sora font-extrabold text-brand-navy mb-4">
-                      Committed to Precision
-                    </h4>
-
-                    <p className="text-brand-navy/60 text-sm leading-relaxed mb-6 font-sans">
-                      Our Gears and Components division focuses on micron-tolerances for high-torque industrial transmissions and custom machined components.
-                    </p>
-
-                    <Button variant="primary" onClick={() => setShowUnderConstruction(false)}>
-                      Return to Selection
-                    </Button>
-                  </motion.div>
-                </motion.div>
-              )}
-            </AnimatePresence>
           </motion.div>
         )}
       </AnimatePresence>
