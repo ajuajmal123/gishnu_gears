@@ -6,6 +6,8 @@ import Card from "../ui/Card";
 import MapPlaceholder from "../ui/MapPlaceholder";
 import { Mail, Phone, MapPin, MessageSquare, Send, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { submitEnquiry, ENQUIRY_ERROR_MESSAGE, CONSENT_TEXT } from "@/lib/enquiry";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -18,27 +20,47 @@ export default function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const [website, setWebsite] = useState(""); // honeypot
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
+    setHasError(false);
+    try {
+      await submitEnquiry({
+        formType: "contact",
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        company: formData.company,
+        category: formData.vertical,
+        model: "",
+        message: formData.message,
+        website,
+      });
+    } catch {
       setIsSubmitting(false);
-      setIsSuccess(true);
-      setTimeout(() => {
-        setIsSuccess(false);
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          company: "",
-          vertical: "Standard Gearboxes",
-          message: "",
-        });
-      }, 5000);
-    }, 1500);
+      setHasError(true);
+      return;
+    }
+    trackEvent("form_submit", { form_type: "contact", category: formData.vertical });
+    setIsSubmitting(false);
+    setIsSuccess(true);
+    setTimeout(() => {
+      setIsSuccess(false);
+      setWebsite("");
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        company: "",
+        vertical: "Standard Gearboxes",
+        message: "",
+      });
+    }, 5000);
   };
 
   return (
@@ -101,6 +123,12 @@ export default function Contact() {
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4 text-left font-sans font-medium">
+
+                  {/* Honeypot: hidden from people (off-screen, not focusable); bots fill it in. */}
+                  <div aria-hidden="true" className="absolute -left-[10000px] top-auto w-px h-px overflow-hidden">
+                    <label htmlFor="contact-website">Website</label>
+                    <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                  </div>
                   <div className="grid sm:grid-cols-2 gap-4">
                     {/* Name */}
                     <div className="flex flex-col gap-1.5">
@@ -200,7 +228,7 @@ export default function Contact() {
                   </div>
 
                   {/* Submit button */}
-                  <div className="flex justify-center pt-2">
+                  <div className="flex flex-col items-center gap-2 pt-2">
                     <Button
                       variant="primary"
                       type="submit"
@@ -220,6 +248,14 @@ export default function Contact() {
                         </>
                       )}
                     </Button>
+                    {hasError && (
+                      <p role="alert" className="text-[11px] text-red-600 leading-relaxed font-sans font-semibold text-center">
+                        {ENQUIRY_ERROR_MESSAGE}
+                      </p>
+                    )}
+                    <p className="text-[10px] text-brand-navy/50 leading-relaxed font-sans font-medium text-center">
+                      {CONSENT_TEXT}
+                    </p>
                   </div>
                 </form>
               </div>
