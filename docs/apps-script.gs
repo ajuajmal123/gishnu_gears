@@ -6,7 +6,7 @@
  *
  * Script Properties (Project Settings → Script Properties):
  *   ENQUIRY_SECRET  (required) same value as ENQUIRY_SHEET_SECRET on the website
- *   ALERT_EMAILS    (optional) comma-separated, e.g. marketing@gishnugears.in
+ *   ALERT_EMAILS    (optional) comma-separated; defaults to marketing@gishnugears.in
  *   SHEET_NAME      (optional) tab to write to; defaults to the first sheet
  *
  * Deploy: Deploy → New deployment → Web app, Execute as: Me, Who has access: Anyone.
@@ -26,6 +26,15 @@ var LIMITS = {
 
 var TIMEZONE = "Asia/Kolkata";
 var SENDER_NAME = "Gishnu Gears Website";
+
+// Enquiry alerts go here unless the ALERT_EMAILS Script Property is set (which replaces it).
+var DEFAULT_ALERT_EMAILS = "marketing@gishnugears.in";
+
+/** Alert recipients: ALERT_EMAILS Script Property if set, otherwise DEFAULT_ALERT_EMAILS. */
+function alertRecipients_() {
+  var value = PropertiesService.getScriptProperties().getProperty("ALERT_EMAILS") || DEFAULT_ALERT_EMAILS;
+  return value.split(",").map(function (s) { return s.trim(); }).filter(String).join(",");
+}
 
 // ---------------------------------------------------------------------------
 // Web app entry points
@@ -97,7 +106,7 @@ function handleEnquiry_(raw) {
   // 2) Email alert: never blocks saving; the outcome is written to the row.
   var status;
   try {
-    status = sendAlert_(d, timestamp) ? "Sent" : "Skipped: ALERT_EMAILS not set";
+    status = sendAlert_(d, timestamp) ? "Sent" : "Skipped: no alert email address";
   } catch (err) {
     status = "Failed: " + (err && err.message ? err.message : String(err));
   }
@@ -120,10 +129,9 @@ function getSheet_() {
   return sheet;
 }
 
-/** Sends the alert email. Returns false (and sends nothing) when ALERT_EMAILS is empty. Throws on failure. */
+/** Sends the alert email to alertRecipients_(). Returns false if there is no recipient. Throws on failure. */
 function sendAlert_(d, timestamp) {
-  var to = (PropertiesService.getScriptProperties().getProperty("ALERT_EMAILS") || "")
-    .split(",").map(function (s) { return s.trim(); }).filter(String).join(",");
+  var to = alertRecipients_();
   if (!to) return false;
 
   var subjectParts = ["New Website Enquiry", d.form || "Enquiry", d.name + (d.company ? " (" + d.company + ")" : "")];
@@ -183,15 +191,15 @@ function json_(obj) {
 // Run these once from the Apps Script editor (select the function → Run)
 // ---------------------------------------------------------------------------
 
-/** Authorizes permissions, creates the header row and sends a test email to ALERT_EMAILS. */
+/** Authorizes permissions, creates the header row and sends a test email to the alert recipients. */
 function testSetup() {
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty("ENQUIRY_SECRET")) Logger.log("WARNING: Script Property ENQUIRY_SECRET is not set. The website cannot submit until it is.");
   var sheet = getSheet_();
   Logger.log("Sheet ready: " + sheet.getName());
-  var to = (props.getProperty("ALERT_EMAILS") || "").trim();
+  var to = alertRecipients_();
   if (!to) {
-    Logger.log("ALERT_EMAILS is not set: rows will be saved but no email alerts will be sent.");
+    Logger.log("No alert email address: rows will be saved but no email alerts will be sent.");
     return;
   }
   MailApp.sendEmail({
