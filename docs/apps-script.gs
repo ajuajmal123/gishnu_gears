@@ -13,6 +13,12 @@
  * Full steps: docs/forms-setup.md
  */
 
+/**
+ * Limits the script's Google permission to THIS spreadsheet only
+ * (instead of "all your Google Sheets"). Do not remove.
+ * @OnlyCurrentDoc
+ */
+
 var HEADERS = [
   "Timestamp (IST)", "Reference", "Form", "Name", "Email", "Phone",
   "Company", "Category", "Model", "Message", "Page URL", "Email Alert Status",
