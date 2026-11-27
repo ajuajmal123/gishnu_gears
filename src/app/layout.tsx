@@ -1,6 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
+import Analytics from "@/components/Analytics";
+import { ALLOW_INDEXING, COMPANY, OG_IMAGE, SITE_URL } from "@/lib/site";
+import { homeSeo, TITLE_SUFFIX } from "@/data/seo";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -8,10 +11,33 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+
 export const metadata: Metadata = {
-  title: "Gishnu Gears | Engineering Motion with Precision",
-  description: "Advanced Industrial Gearbox Solutions & Precision Engineering for Standard Gearboxes, Customized Gearboxes, and Gears & Components.",
-  keywords: ["Gearboxes", "Standard Gearboxes", "Customized Gearboxes", "Gears and Components", "Gishnu Gears", "Custom Industrial Gearbox", "Industrial Transmissions"],
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: homeSeo.title + TITLE_SUFFIX,
+    template: `%s${TITLE_SUFFIX}`,
+  },
+  description: homeSeo.description,
+  applicationName: COMPANY.name,
+  // Staging/preview: noindex. Production: set NEXT_PUBLIC_ALLOW_INDEXING=true.
+  robots: ALLOW_INDEXING
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
+    : { index: false, follow: false, googleBot: { index: false, follow: false } },
+  openGraph: {
+    type: "website",
+    siteName: COMPANY.name,
+    locale: "en_IN",
+    images: [OG_IMAGE],
+  },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
+  ...(GSC_VERIFICATION ? { verification: { google: GSC_VERIFICATION } } : {}),
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -27,6 +53,7 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-background text-foreground selection:bg-brand-gold selection:text-white flex flex-col font-sans">
         {children}
+        <Analytics />
       </body>
     </html>
   );

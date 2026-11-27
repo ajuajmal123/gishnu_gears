@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import InfrastructureChrome from "./InfrastructureChrome";
+import SiteChrome from "@/components/layout/SiteChrome";
+import { infrastructureSeo } from "@/data/seo";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd, breadcrumbSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Infrastructure | Gishnu Gears",
-  description:
-    "Gishnu Gears operates a 1,00,000 sq ft ISO 9001:2015 certified gear manufacturing facility in Coimbatore and Erode, Tamil Nadu, equipped with 40+ CNC and precision machines.",
-};
+export const metadata: Metadata = pageMetadata(infrastructureSeo, "/infrastructure");
 
 /* ---------- Data ---------- */
 
@@ -72,7 +71,8 @@ const goldLine = <span aria-hidden className="w-13.5 h-0.5 bg-brand-gold shrink-
 
 export default function InfrastructurePage() {
   return (
-    <InfrastructureChrome>
+    <SiteChrome>
+      <JsonLd data={breadcrumbSchema([{ name: "Infrastructure", path: "/infrastructure" }])} />
       {/* Hero */}
       <header className="relative overflow-hidden bg-brand-navy min-h-80 min-[761px]:min-h-102.25">
         <Image
@@ -215,6 +215,6 @@ export default function InfrastructurePage() {
           Get a Quote
         </Link>
       </section>
-    </InfrastructureChrome>
+    </SiteChrome>
   );
 }

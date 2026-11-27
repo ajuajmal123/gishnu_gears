@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-/** Client wrapper: the shared Navbar/Footer need router callbacks, the page content itself stays server-rendered. */
-export default function InfrastructureChrome({ children }: { children: React.ReactNode }) {
+/** Client wrapper for server-rendered pages: the shared Navbar/Footer need router callbacks, the page content itself stays server-rendered. */
+export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const handleBackToPortal = () => router.push("/?portal=true");
 
