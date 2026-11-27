@@ -41,6 +41,9 @@ const PHONE_RE = /^[+()\d\s.-]{6,20}$/;
 
 type Clean = Omit<EnquiryPayload, "website">;
 
+const HTTP_URL_RE = /^https?:\/\/\S+$/i;
+const httpUrlOrEmpty = (v: string) => (HTTP_URL_RE.test(v) ? v : "");
+
 function str(v: unknown, max: number): string {
   return typeof v === "string" ? v.trim().slice(0, max) : "";
 }
@@ -57,7 +60,8 @@ function validate(body: Record<string, unknown>): { data?: Clean; error?: string
     category: str(body.category, 80),
     model: str(body.model, 160),
     message: str(body.message, 5000),
-    pageUrl: str(body.pageUrl, 500),
+    // Only keep a genuine http(s) page URL (it is shown as a link in the alert email).
+    pageUrl: httpUrlOrEmpty(str(body.pageUrl, 500)),
   };
   if (!data.name) return { error: "name" };
   if (!EMAIL_RE.test(data.email)) return { error: "email" };
