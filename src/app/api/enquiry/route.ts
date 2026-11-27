@@ -7,10 +7,12 @@ import { ENQUIRY_CATEGORIES, type EnquiryPayload } from "@/lib/enquiry";
  *
  * 1. Spam checks: honeypot field + per-IP rate limit.
  * 2. Server-side validation.
- * 3. Appends a row to the client's Google Sheet via an Apps Script web app
- *    (ENQUIRY_SHEET_WEBHOOK_URL). The submission only succeeds if this works.
- * 4. Optional WhatsApp alert (WHATSAPP_*), sent after the response; failures are
- *    logged and never affect the submission.
+ * 3. Sends the enquiry to the client's Google Apps Script web app
+ *    (ENQUIRY_SHEET_WEBHOOK_URL + ENQUIRY_SHEET_SECRET), which saves the row and
+ *    emails the alert (docs/apps-script.gs). The submission only succeeds if the
+ *    script confirms the row was saved.
+ * 4. WhatsApp alert: kept but disabled by default; it only runs when WHATSAPP_*
+ *    is configured, after the response, and never affects the submission.
  */
 
 export const runtime = "nodejs";
@@ -68,8 +70,29 @@ function validate(body: Record<string, unknown>): { data?: Clean; error?: string
 
 const referenceId = () => `GG-RFQ-${randomInt(100000, 1000000)}`;
 
-// ---------- Google Sheet ----------
-async function appendToSheet(row: Record<string, string>): Promise<boolean> {
+// ---------- Google Sheet (Apps Script web app, see docs/apps-script.gs) ----------
+/** Exactly the fields docs/apps-script.gs expects (plus "secret", added below). */
+interface SheetPayload {
+  reference: string;
+  form: string; // label shown in the Sheet and email: "Contact form" | "Product enquiry"
+  formType: "contact" | "enquiry"; // lets the script apply the same required-field rules
+  name: string;
+  email: string;
+  phone: string;
+  company: string;
+  category: string;
+  model: string;
+  message: string;
+  pageUrl: string;
+}
+
+/**
+ * POSTs to the Apps Script web app. Apps Script answers with a 302 redirect to
+ * script.googleusercontent.com; fetch follows it and the JSON comes from there.
+ * Success only if the final response is JSON { ok: true, reference } for this reference.
+ * HTML (e.g. a Google error or sign-in page), non-JSON, ok:false or a timeout all count as failure.
+ */
+async function appendToSheet(row: SheetPayload): Promise<boolean> {
   const url = process.env.ENQUIRY_SHEET_WEBHOOK_URL;
   if (!url) {
     console.error("[enquiry] ENQUIRY_SHEET_WEBHOOK_URL is not set; submission rejected.");
@@ -85,9 +108,16 @@ async function appendToSheet(row: Record<string, string>): Promise<boolean> {
       signal: AbortSignal.timeout(15000),
       cache: "no-store",
     });
-    const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
-    if (!res.ok || !data?.ok) {
-      console.error("[enquiry] Sheet webhook failed", res.status, data?.error ?? "");
+    const text = await res.text();
+    let data: { ok?: boolean; reference?: string; error?: string } | null = null;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      console.error("[enquiry] Sheet webhook returned non-JSON", res.status, res.headers.get("content-type"), text.slice(0, 200));
+      return false;
+    }
+    if (!res.ok || data?.ok !== true || data.reference !== row.reference) {
+      console.error("[enquiry] Sheet webhook failed", res.status, data?.error ?? "unexpected response");
       return false;
     }
     return true;
@@ -151,9 +181,9 @@ export async function POST(req: Request) {
 
   const ref = referenceId();
   const saved = await appendToSheet({
-    timestamp: new Date().toISOString(),
-    referenceId: ref,
-    formType: data.formType === "enquiry" ? "Product enquiry" : "Contact form",
+    reference: ref,
+    form: data.formType === "enquiry" ? "Product enquiry" : "Contact form",
+    formType: data.formType,
     name: data.name,
     email: data.email,
     phone: data.phone,
