@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { imageSize } from "@/lib/images";
 import { Settings, Cpu, Layers, ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 /** Category cards are real links (same look and click behaviour as the former router.push). */
 const MotionLink = motion.create(Link);

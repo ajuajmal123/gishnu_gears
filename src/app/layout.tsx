@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
 import Analytics from "@/components/Analytics";
+import MotionProvider from "@/components/MotionProvider";
 import { ALLOW_INDEXING, COMPANY, OG_IMAGE, SITE_URL } from "@/lib/site";
 import { homeSeo, TITLE_SUFFIX } from "@/data/seo";
 
@@ -52,7 +53,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="min-h-full bg-background text-foreground selection:bg-brand-gold selection:text-white flex flex-col font-sans">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <Analytics />
       </body>
     </html>

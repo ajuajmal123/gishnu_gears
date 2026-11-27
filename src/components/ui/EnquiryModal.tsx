@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { X, Send, Check, Settings, Cpu, Layers, HelpCircle, Phone, Mail, Building, User, FileText } from "lucide-react";
 import Button from "./Button";
 import { submitEnquiry, ENQUIRY_ERROR_MESSAGE, CONSENT_TEXT } from "@/lib/enquiry";

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Award, Globe, Building2, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { imageSize } from "@/lib/images";

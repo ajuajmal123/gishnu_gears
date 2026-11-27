@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { Settings, Cpu, Layers } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
