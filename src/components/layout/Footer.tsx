@@ -184,12 +184,12 @@ export default function Footer({ onBackToPortal, activePortal, onEnterGearboxes 
 
             <div className="flex items-center gap-2.5 text-xs text-brand-navy/70 font-sans font-medium mt-1">
               <Phone className="w-4 h-4 text-brand-gold flex-shrink-0" />
-              <span> +91-9943917774</span>
+              <a href="tel:+919943917774"> +91-9943917774</a>
             </div>
 
             <div className="flex items-center gap-2.5 text-xs text-brand-navy/70 font-sans font-medium">
               <Mail className="w-4 h-4 text-brand-gold flex-shrink-0" />
-              <span>marketing@gishnugears.in</span>
+              <a href="mailto:marketing@gishnugears.in">marketing@gishnugears.in</a>
             </div>
 
             <div className="flex items-center gap-2.5 text-xs text-brand-navy/70 font-sans font-medium">
