@@ -122,14 +122,14 @@ export default function About() {
               className="absolute right-12 bottom-4 z-20 w-[40%] aspect-square rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-md cursor-pointer p-2 flex items-center justify-center"
             >
               <Image
-                src="/products/m-series/bevel-helical-gearbox.webp"
-                {...imageSize("/products/m-series/bevel-helical-gearbox.webp")}
-                alt="Custom Gearbox"
+                src="/products/z-series/3-stage-parallel-helical.webp"
+                {...imageSize("/products/z-series/3-stage-parallel-helical.webp")}
+                alt="Customized Gearbox"
                 sizes="(min-width: 1024px) 400px, 60vw"
                 className="w-full h-full object-contain"
               />
               <div className="absolute bottom-2 left-3 right-3 py-0.5 px-1.5 rounded bg-black/75 text-[7px] font-mono text-white text-left uppercase tracking-wider">
-                Custom Drives
+                Customized Gearboxes
               </div>
             </motion.div>
 

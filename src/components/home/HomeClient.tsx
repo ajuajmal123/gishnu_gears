@@ -75,7 +75,7 @@ export default function HomeClient() {
       id: "custom",
       title: "Customized Gearboxes",
       description: "Bespoke multi-stage high-torque drives engineered to your exact specifications.",
-      image: "/products/m-series/bevel-helical-gearbox.webp",
+      image: "/products/z-series/3-stage-parallel-helical.webp",
       icon: <Cpu className="w-5 h-5" />,
       href: "/products/custom",
       badge: "Enter Division",

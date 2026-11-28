@@ -5,7 +5,7 @@ export const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   "/infrastructure/infrastructure-hero.avif": { width: 1901, height: 543 },
   "/products/a-series/a1-gearbox.webp": { width: 1600, height: 1067 },
   "/products/a-series/a3-gearbox.webp": { width: 1600, height: 1067 },
-  "/products/a-series/gbh-200-gearbox.webp": { width: 1600, height: 1067 },
+  "/products/a-series/gbh-200-300-gearbox.webp": { width: 960, height: 717 },
   "/products/a-series/a4-105-rpm.jpg": { width: 1200, height: 896 },
   "/products/b1-series/gb1-gearbox.jpg": { width: 1194, height: 1600 },
   "/products/b0-series/b01.webp": { width: 1342, height: 2000 },
@@ -27,8 +27,8 @@ export const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   "/products/j-series/spur-gear-spare-set.webp": { width: 1807, height: 2000 },
   "/products/j-series/worm-shaft.webp": { width: 2000, height: 1493 },
   "/products/l-series/slew-drive.jpg": { width: 1600, height: 1600 },
-  "/products/m-series/bevel-helical-gearbox.webp": { width: 680, height: 400 },
-  "/products/m-series/bevel-helical-gearbox-outlined.webp": { width: 2000, height: 1383 },
+  "/products/m-series/m-series-bevel-helical.webp": { width: 960, height: 644 },
+  "/products/m-series/m-series-parallel-helical.webp": { width: 960, height: 664 },
   "/products/mso-series/maintenance-service-overhaul.jpg": { width: 1194, height: 1600 },
   "/products/o-series/spare-gears-domestic.webp": { width: 1920, height: 1313 },
   "/products/o-series/spare-gears-international.webp": { width: 1920, height: 1313 },
@@ -39,6 +39,11 @@ export const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   "/products/z-series/project-gearbox-1.jpg": { width: 1600, height: 1128 },
   "/products/z-series/project-gearbox-2.jpg": { width: 1600, height: 1118 },
   "/products/z-series/project-gearbox-3.jpg": { width: 1600, height: 1407 },
+  "/products/z-series/3-stage-parallel-helical.webp": { width: 960, height: 652 },
+  "/products/z-series/double-reduction-worm.webp": { width: 960, height: 717 },
+  "/products/z-series/highline.webp": { width: 960, height: 717 },
+  "/products/z-series/homag-single-stage.webp": { width: 960, height: 594 },
+  "/products/z-series/marray-land.webp": { width: 960, height: 790 },
 };
 
 /** Width/height props for next/image. Falls back to a 4:3 box if an image is missing from the table. */

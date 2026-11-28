@@ -143,7 +143,7 @@ export const categories: Category[] = [
               name: 'GBH 200 105 - 115 RPM',
               specs: ['RPM Range: 105 - 115 RPM', 'Salinity epoxy coat', 'High mechanical strength'],
               description: 'GBH 200 model standard gearbox series spanning 105 to 115 RPM.',
-              image: '/products/a-series/gbh-200-gearbox.webp',
+              image: '/products/a-series/gbh-200-300-gearbox.webp',
               models: ['GBH 200 - 105 RPM', 'GBH 200 - 115 RPM'],
             },
             {
@@ -151,7 +151,7 @@ export const categories: Category[] = [
               name: 'GBH 300 105 - 115 RPM',
               specs: ['RPM Range: 105 - 115 RPM', 'Salinity epoxy coat', 'High mechanical strength'],
               description: 'GBH 300 model standard gearbox series spanning 105 to 115 RPM.',
-              image: '/products/a-series/gbh-200-gearbox.webp',
+              image: '/products/a-series/gbh-200-300-gearbox.webp',
               models: ['GBH 300 - 105* RPM', 'GBH 300 - 115* RPM'],
             },
             {
@@ -231,8 +231,13 @@ export const categories: Category[] = [
           slug: "z-series",
           specs: ["Project Based", "Tailored specifications"],
           description: "Project Based Products — Customized Gear Box.",
-          image: "/products/z-series/project-gearbox-1.jpg",
+          image: "/products/z-series/3-stage-parallel-helical.webp",
           products: [
+            { id: 'z-3sph', name: '3 Stage Parallel Helical', specs: ['Type: Project Based', 'Custom limits'], description: 'Z-Series project based customized gearbox, 3 stage parallel helical.', image: '/products/z-series/3-stage-parallel-helical.webp' },
+            { id: 'z-drw', name: 'Double Reduction Worm', specs: ['Type: Project Based', 'Custom limits'], description: 'Z-Series project based customized gearbox, double reduction worm.', image: '/products/z-series/double-reduction-worm.webp' },
+            { id: 'z-highline', name: 'Highline', specs: ['Type: Project Based', 'Custom limits'], description: 'Z-Series project based customized gearbox, Highline.', image: '/products/z-series/highline.webp' },
+            { id: 'z-homag', name: 'Homag Single Stage', specs: ['Type: Project Based', 'Custom limits'], description: 'Z-Series project based customized gearbox, Homag single stage.', image: '/products/z-series/homag-single-stage.webp' },
+            { id: 'z-marray', name: 'Marray Land', specs: ['Type: Project Based', 'Custom limits'], description: 'Z-Series project based customized gearbox, Marray Land.', image: '/products/z-series/marray-land.webp' },
             { id: 'z-1', name: 'Customized Project Gearbox', specs: ['Type: Project Based', 'Custom limits'], description: 'Project based customized gearbox solutions.', image: '/products/z-series/project-gearbox-1.jpg' },
             { id: 'z-2', name: 'Customized Project Gearbox', specs: ['Type: Project Based', 'Custom limits'], description: 'Project based customized gearbox solutions.', image: '/products/z-series/project-gearbox-2.jpg' },
             { id: 'z-3', name: 'Customized Project Gearbox', specs: ['Type: Project Based', 'Custom limits'], description: 'Project based customized gearbox solutions.', image: '/products/z-series/project-gearbox-3.jpg' }
@@ -244,11 +249,11 @@ export const categories: Category[] = [
           slug: "m-series",
           specs: ["Multiple Types", "Versatile deployment"],
           description: "Customized Gearbox solutions including Parallel Helical, Bevel Helical, and more.",
-          image: "/products/m-series/bevel-helical-gearbox.webp",
+          image: "/products/m-series/m-series-bevel-helical.webp",
           products: [
-            { id: 'm-0', name: 'Parallel Helical', specs: ['Type: Parallel Helical', 'Custom built'], description: 'M-Series customized gearbox, Parallel Helical type.', image: '/products/m-series/bevel-helical-gearbox-outlined.webp' },
-            { id: 'm-1', name: 'Bevel Helical', specs: ['Type: Bevel Helical', 'Custom built'], description: 'M-Series customized gearbox, Bevel Helical type.', image: '/products/m-series/bevel-helical-gearbox.webp' },
-            { id: 'm-2', name: 'Special Worm', specs: ['Type: Special Worm', 'Custom built'], description: 'M-Series customized gearbox, Special Worm type.', image: '/products/m-series/bevel-helical-gearbox.webp' },
+            { id: 'm-0', name: 'Parallel Helical', specs: ['Type: Parallel Helical', 'Custom built'], description: 'M-Series customized gearbox, Parallel Helical type.', image: '/products/m-series/m-series-parallel-helical.webp' },
+            { id: 'm-1', name: 'Bevel Helical', specs: ['Type: Bevel Helical', 'Custom built'], description: 'M-Series customized gearbox, Bevel Helical type.', image: '/products/m-series/m-series-bevel-helical.webp' },
+            { id: 'm-2', name: 'Special Worm', specs: ['Type: Special Worm', 'Custom built'], description: 'M-Series customized gearbox, Special Worm type.', image: '/products/m-series/m-series-bevel-helical.webp' },
           ],
         },
         {
