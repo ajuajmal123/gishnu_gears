@@ -26,7 +26,7 @@ export default function Products() {
       title: "Standard Gearboxes",
       icon: <Settings className="w-5 h-5" />,
       description: "Heavy-duty helical, bevel, and worm transmission gear units engineered for continuous industrial manufacturing.",
-      image: "/products/g-series/gu-162-337.jpg",
+      image: "/products/g-series/gu-162-337-cutout.webp",
       badge: "Heavy Industrial",
     },
     {
@@ -34,7 +34,7 @@ export default function Products() {
       title: "Customized Gearboxes",
       icon: <Cpu className="w-5 h-5" />,
       description: "Bespoke high-torque multi-stage drives tailored to exact customer gear ratios, power outputs, and mounting dimensions.",
-      image: "/products/z-series/3-stage-parallel-helical.webp",
+      image: "/products/z-series/3-stage-parallel-helical-cutout.webp",
       badge: "Engineered to Order",
     },
     {
@@ -42,7 +42,7 @@ export default function Products() {
       title: "Gears and Components",
       icon: <Layers className="w-5 h-5" />,
       description: "Precision-machined aluminium & casting transfer housings, spur, helical, bevel gears, and custom job-order components.",
-      image: "/products/o-series/spare-gears-domestic.webp",
+      image: "/products/o-series/spare-gears-domestic-cutout.webp",
       badge: "Micron Precision",
     },
   ];

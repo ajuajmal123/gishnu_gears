@@ -20,6 +20,7 @@ import {
   type Series,
 } from "@/data/products";
 import { imageSize } from "@/lib/images";
+import ZoomableImage from "@/components/products/ZoomableImage";
 
 const categoryIcons: Record<CategoryId, React.ReactNode> = {
   standard: <Settings className="w-5 h-5" />,
@@ -354,11 +355,8 @@ export default function ProductsClientPage({ initialCategory, initialSeriesSlug 
               <div className="w-full md:w-1/2 bg-slate-50 flex items-center justify-center p-8 border-b md:border-b-0 md:border-r border-slate-100 relative min-h-[200px] md:min-h-full">
                 <div className="relative w-full h-full flex items-center justify-center">
                   {selectedProduct.image && (
-                    <Image
+                    <ZoomableImage
                       src={selectedProduct.image}
-                      {...imageSize(selectedProduct.image)}
-                      sizes="(min-width: 768px) 320px, 90vw"
-                      loading="eager"
                       alt={selectedProduct.name}
                       className="max-h-[160px] md:max-h-[280px] w-full object-contain drop-shadow-md rounded-lg"
                     />

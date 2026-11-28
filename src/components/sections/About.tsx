@@ -102,8 +102,8 @@ export default function About() {
               className="absolute right-4 top-10 z-10 w-[45%] aspect-square rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-lg cursor-pointer p-2 flex items-center justify-center"
             >
               <Image
-                src="/products/g-series/gu-162-337.jpg"
-                {...imageSize("/products/g-series/gu-162-337.jpg")}
+                src="/products/g-series/gu-162-337-cutout.webp"
+                {...imageSize("/products/g-series/gu-162-337-cutout.webp")}
                 alt="Standard Gearbox"
                 sizes="(min-width: 1024px) 400px, 60vw"
                 className="w-full h-full object-contain"
@@ -122,8 +122,8 @@ export default function About() {
               className="absolute right-12 bottom-4 z-20 w-[40%] aspect-square rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-md cursor-pointer p-2 flex items-center justify-center"
             >
               <Image
-                src="/products/z-series/3-stage-parallel-helical.webp"
-                {...imageSize("/products/z-series/3-stage-parallel-helical.webp")}
+                src="/products/z-series/3-stage-parallel-helical-cutout.webp"
+                {...imageSize("/products/z-series/3-stage-parallel-helical-cutout.webp")}
                 alt="Customized Gearbox"
                 sizes="(min-width: 1024px) 400px, 60vw"
                 className="w-full h-full object-contain"
