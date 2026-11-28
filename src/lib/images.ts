@@ -3,7 +3,7 @@ export const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   "/gishnu-gears-logo.png": { width: 1600, height: 441 },
   "/gearbox-cad.webp": { width: 1024, height: 1024 },
   "/infrastructure/infrastructure-hero.avif": { width: 1901, height: 543 },
-  "/products/a-series/a1-gearbox.webp": { width: 1600, height: 1067 },
+  "/products/a-series/a1-105-rpm.webp": { width: 960, height: 536 },
   "/products/a-series/a3-gearbox.webp": { width: 1600, height: 1067 },
   "/products/a-series/gbh-200-300-gearbox.webp": { width: 960, height: 717 },
   "/products/a-series/a4-105-rpm.jpg": { width: 1200, height: 896 },
