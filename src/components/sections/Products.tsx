@@ -34,7 +34,7 @@ export default function Products() {
       title: "Customized Gearboxes",
       icon: <Cpu className="w-5 h-5" />,
       description: "Bespoke high-torque multi-stage drives tailored to exact customer gear ratios, power outputs, and mounting dimensions.",
-      image: "/products/z-series/3-stage-parallel-helical-cutout.webp",
+      image: "/products/z-series/3-stage-parallel-helical-cutout-2.webp",
       badge: "Engineered to Order",
     },
     {

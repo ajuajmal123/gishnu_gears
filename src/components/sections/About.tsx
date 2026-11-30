@@ -122,8 +122,8 @@ export default function About() {
               className="absolute right-12 bottom-4 z-20 w-[40%] aspect-square rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-md cursor-pointer p-2 flex items-center justify-center"
             >
               <Image
-                src="/products/z-series/3-stage-parallel-helical-cutout.webp"
-                {...imageSize("/products/z-series/3-stage-parallel-helical-cutout.webp")}
+                src="/products/z-series/3-stage-parallel-helical-cutout-2.webp"
+                {...imageSize("/products/z-series/3-stage-parallel-helical-cutout-2.webp")}
                 alt="Customized Gearbox"
                 sizes="(min-width: 1024px) 400px, 60vw"
                 className="w-full h-full object-contain"

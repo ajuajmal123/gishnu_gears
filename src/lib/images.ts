@@ -39,7 +39,7 @@ export const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   "/products/z-series/project-gearbox-1-cutout.webp": { width: 1576, height: 1207 },
   "/products/z-series/project-gearbox-2-cutout.webp": { width: 1600, height: 1125 },
   "/products/z-series/project-gearbox-3-cutout.webp": { width: 1530, height: 1436 },
-  "/products/z-series/3-stage-parallel-helical-cutout.webp": { width: 928, height: 682 },
+  "/products/z-series/3-stage-parallel-helical-cutout-2.webp": { width: 928, height: 682 },
   "/products/z-series/double-reduction-worm-cutout.webp": { width: 667, height: 679 },
   "/products/z-series/highline-cutout.webp": { width: 969, height: 754 },
   "/products/z-series/homag-single-stage-cutout.webp": { width: 852, height: 598 },

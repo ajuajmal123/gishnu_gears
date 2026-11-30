@@ -231,9 +231,9 @@ export const categories: Category[] = [
           slug: "z-series",
           specs: ["Project Based", "Tailored specifications"],
           description: "Project Based Products — Customized Gear Box.",
-          image: "/products/z-series/3-stage-parallel-helical-cutout.webp",
+          image: "/products/z-series/3-stage-parallel-helical-cutout-2.webp",
           products: [
-            { id: 'z-3sph', name: 'Customized Project Gearbox', specs: ['Type: Project Based', 'Custom limits'], description: 'Project based customized gearbox solutions.', image: '/products/z-series/3-stage-parallel-helical-cutout.webp' },
+            { id: 'z-3sph', name: 'Customized Project Gearbox', specs: ['Type: Project Based', 'Custom limits'], description: 'Project based customized gearbox solutions.', image: '/products/z-series/3-stage-parallel-helical-cutout-2.webp' },
             { id: 'z-drw', name: 'Customized Project Gearbox', specs: ['Type: Project Based', 'Custom limits'], description: 'Project based customized gearbox solutions.', image: '/products/z-series/double-reduction-worm-cutout.webp' },
             { id: 'z-highline', name: 'Customized Project Gearbox', specs: ['Type: Project Based', 'Custom limits'], description: 'Project based customized gearbox solutions.', image: '/products/z-series/highline-cutout.webp' },
             { id: 'z-homag', name: 'Customized Project Gearbox', specs: ['Type: Project Based', 'Custom limits'], description: 'Project based customized gearbox solutions.', image: '/products/z-series/homag-single-stage-cutout.webp' },
